@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">LunchVote.net</h1>
+            <p class="col-md-8 fs-4 mx-auto">Stop arguing about where to eat. Create a group, invite your friends, suggest places, and vote. Simple, democratic lunch decisions.</p>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Groups" asp-action="Index">Go to My Groups</a>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Get Started for Free</a>
+                <a class="btn btn-outline-secondary btn-lg ms-2" asp-controller="Account" asp-action="Login">Login</a>
+            }
+        </div>
+    </div>
+
+    <div class="row align-items-md-stretch">
+        <div class="col-md-6">
+            <div class="h-100 p-5 text-white bg-dark rounded-3">
+                <h2>Create a Group</h2>
+                <p>Start a new vote group for your team, friends, or family. Share the unique invite link to get everyone on board instantly.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="h-100 p-5 bg-light border rounded-3">
+                <h2>Suggest & Vote</h2>
+                <p>Suggest your cravings or vote for your favorites. The system automatically tallies votes and declares a winner when you close the poll.</p>
+            </div>
+        </div>
+    </div>
+</div>

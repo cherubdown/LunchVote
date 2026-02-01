@@ -1,0 +1,35 @@
+@model IEnumerable<LunchVote.Infrastructure.Entities.FriendGroup>
+
+@{
+    ViewData["Title"] = "My Groups";
+}
+
+<h1>My Groups</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Group</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Name)
+        </td>
+        <td>
+            Member
+        </td>
+        <td>
+            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Dashboard</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

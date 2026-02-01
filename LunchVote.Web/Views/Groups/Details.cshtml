@@ -1,0 +1,113 @@
+@model LunchVote.Web.Models.GroupDashboardViewModel
+@using LunchVote.Shared.Enums
+
+@{
+    ViewData["Title"] = Model.Group.Name;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>@Model.Group.Name</h1>
+    <div>
+        @if (Model.Group.InviteToken != null)
+        {
+             <span class="text-muted small me-3">Invite Link: <a href="/invite/@Model.Group.InviteToken">/invite/@Model.Group.InviteToken</a></span>
+        }
+        <span class="badge bg-secondary">@Model.Group.CurrentUserRole</span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Today's Lunch (@Model.ActiveEvent?.EventDate)</h5>
+                <span class="badge @(Model.ActiveEvent?.Status == EventStatus.Open ? "bg-success" : "bg-dark")">@Model.ActiveEvent?.Status</span>
+            </div>
+            <div class="card-body">
+                @if (Model.ShowWinner && Model.ActiveEvent?.WinnerLunchPlace != null)
+                {
+                    <div class="alert alert-success text-center">
+                        <h4 class="alert-heading">Winner!</h4>
+                        <p class="display-6">@Model.ActiveEvent.WinnerLunchPlace.Name</p>
+                        @if (!string.IsNullOrEmpty(Model.ActiveEvent.WinnerLunchPlace.Address))
+                        {
+                            <p>@Model.ActiveEvent.WinnerLunchPlace.Address</p>
+                        }
+                    </div>
+                }
+
+                @if (Model.ActiveEvent != null)
+                {
+                    <div class="list-group list-group-flush mb-3">
+                        @foreach (var suggestion in Model.ActiveEvent.Suggestions)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-0">@suggestion.LunchPlace?.Name</h6>
+                                    <small class="text-muted">Suggested by @suggestion.SuggestedByUserName</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-primary rounded-pill me-2">@suggestion.VoteCount votes</span>
+                                    @if (Model.CanVote && !suggestion.CurrentUserVoted)
+                                    {
+                                        <form asp-action="Vote" method="post">
+                                            <input type="hidden" name="id" value="@Model.Group.Id" />
+                                            <input type="hidden" name="suggestionId" value="@suggestion.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Vote</button>
+                                        </form>
+                                    }
+                                    else if (suggestion.CurrentUserVoted)
+                                    {
+                                        <button class="btn btn-sm btn-success" disabled>Voted</button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (!Model.ActiveEvent.Suggestions.Any())
+                        {
+                            <p class="text-center text-muted p-3">No suggestions yet. Be the first!</p>
+                        }
+                    </div>
+
+                    @if (Model.CanSuggest)
+                    {
+                        <hr />
+                        <form asp-action="Suggest" method="post" class="row g-2 align-items-center">
+                            <input type="hidden" name="id" value="@Model.Group.Id" />
+                            <div class="col-8">
+                                <input type="text" name="name" class="form-control" placeholder="Enter restaurant name..." required />
+                            </div>
+                            <div class="col-4">
+                                <button type="submit" class="btn btn-primary w-100">Suggest Place</button>
+                            </div>
+                        </form>
+                    }
+                    
+                    @if (Model.Group.CurrentUserRole == GroupRole.Owner || Model.Group.CurrentUserRole == GroupRole.Admin)
+                    {
+                        @if (Model.ActiveEvent.Status == EventStatus.Open)
+                        {
+                             <hr />
+                             <form asp-action="CloseVoting" method="post" class="text-end">
+                                <input type="hidden" name="id" value="@Model.Group.Id" />
+                                <button type="submit" class="btn btn-warning">Close Voting</button>
+                             </form>
+                        }
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                History
+            </div>
+            <div class="card-body text-center text-muted">
+                <p>No past events yet.</p>
+                <!-- Placeholder for history implementation -->
+            </div>
+        </div>
+    </div>
+</div>

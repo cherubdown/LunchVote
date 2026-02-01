@@ -1,0 +1,15 @@
+LunchVote.Api/appsettings*
+LunchVote.Api/bin
+LunchVote.Api/obj
+
+LunchVote.Infrastructure/appsettings*
+LunchVote.Infrastructure/bin
+LunchVote.Infrastructure/obj
+
+LunchVote.Shared/appsettings*
+LunchVote.Shared/bin
+LunchVote.Shared/obj
+
+LunchVote.Web/appsettings*
+LunchVote.Web/bin
+LunchVote.Web/obj
